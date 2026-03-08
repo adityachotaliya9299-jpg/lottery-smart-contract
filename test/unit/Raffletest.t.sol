@@ -222,7 +222,6 @@ contract RaffleTest is Test, codeConstants {
         _;
     }
 
-
     modifier skipFork() {
         if (block.chainid != 31337) {
             return;

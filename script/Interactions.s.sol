@@ -78,8 +78,6 @@ contract FundSubscription is codeConstants, Script {
         fundSubscription(vrfCoordinatorV2_5, subId, link, account);
     }
 
-    
-
     function fundSubscription(address vrfCoordinatorV2_5, uint256 subId, address link, address account) public {
         console.log("Funding subscription: ", subId);
         console.log("Using vrfCoordinator: ", vrfCoordinatorV2_5);

@@ -25,18 +25,18 @@ contract DeployRaffle is Script {
             helperConfig.setConfig(block.chainid, config);
         }
 
-     vm.startBroadcast(config.account);
+        vm.startBroadcast(config.account);
 
-Raffle raffle = new Raffle(
-    config.raffleEntranceFee,          
-    config.automationUpdateInterval,   
-    config.vrfCoordinatorV2_5,         
-    config.gasLane,                    
-    uint64(config.subscriptionId),     
-    config.callbackGasLimit            
-);
+        Raffle raffle = new Raffle(
+            config.raffleEntranceFee,
+            config.automationUpdateInterval,
+            config.vrfCoordinatorV2_5,
+            config.gasLane,
+            uint64(config.subscriptionId),
+            config.callbackGasLimit
+        );
 
-vm.stopBroadcast();
+        vm.stopBroadcast();
 
         // We already have a broadcast in here
         addConsumer.addConsumer(address(raffle), config.vrfCoordinatorV2_5, config.subscriptionId, config.account);
